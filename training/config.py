@@ -2,6 +2,7 @@
 
 DATA_PATH = 'data/cleaned_diabetes.csv'
 MODEL_SAVE_PATH = 'models/diabetes_rf_model.pkl'
+XGB_MODEL_SAVE_PATH = 'models/diabetes_xgb_model.pkl'
 
 # Hyperparameter tuning grid
 PARAM_GRID = {
@@ -14,3 +15,5 @@ PARAM_GRID = {
 # Features used for training
 FEATURES = ['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DiabetesPedigreeFunction', 'Age']
 TARGET = 'Outcome'
+
+THRESHOLD = 0.3

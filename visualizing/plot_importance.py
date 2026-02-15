@@ -24,6 +24,7 @@ def plot_feature_importance():
     plot_path = 'visualizing/plots/feature_importance.png'
     plt.savefig(plot_path)
     
+    
 
 if __name__ == "__main__":
     plot_feature_importance()    

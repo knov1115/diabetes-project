@@ -1,7 +1,7 @@
 import pandas as pd
 
 from training.utils import save_model, print_summary
-from training.config import FEATURES, DATA_PATH, TARGET, PARAM_GRID, MODEL_SAVE_PATH
+from training.config import FEATURES, DATA_PATH, TARGET, PARAM_GRID, MODEL_SAVE_PATH, THRESHOLD
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import GridSearchCV
@@ -27,8 +27,13 @@ def run_training():
     best_model =grid_search.best_estimator_
     y_pred = best_model.predict(X_test)
 
+    # Thresholding lowered to 0.3 to improve recall (False Negatives)
+    y_probs = best_model.predict_proba(X_test)[:, 1]
+    y_pred_thresholded = (y_probs >= THRESHOLD).astype(int)
+
+
     # Save and report
-    print_summary(y_test, y_pred, grid_search.best_params_, grid_search.best_score_)
+    print_summary(y_test, y_pred, y_pred_thresholded, grid_search.best_params_, grid_search.best_score_)
     save_model(best_model, MODEL_SAVE_PATH)
 
 
