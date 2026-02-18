@@ -19,12 +19,13 @@ def plot_feature_importance():
     plt.xlabel('Feature Importance')
     plt.title('Feature Importance from Random Forest Model')
     plt.gca().invert_yaxis()  
-    plt.show()
+    
 
     plot_path = 'visualizing/plots/feature_importance.png'
     plt.savefig(plot_path)
     
     
+    plt.show()
 
 if __name__ == "__main__":
     plot_feature_importance()    
